@@ -5,7 +5,7 @@ The default.yaml serves as the basic configuration which can be extended or comp
 // TODO explain further
 
 
-# Configuration properties #
+# Properties #
 
 This section will explain the available configuration properties step by step.
 
