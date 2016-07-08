@@ -38,14 +38,14 @@ databases:
   webhooks: 'webhooks-data'
 ```
 
-The next block takes care of all Jira properties.
+The next block is mandatory to get Jira working with the Release Manager.
 ```yaml
 jira:
   issuePrefix:
-    regex: '^(X..?-\d+)'
-    develop: 'XD'
-    quickfix: 'XD-0'
-  host: 'your_jira.atlassian.net'
+    regex: '^(X..?-\d+)' # the ticket pattern that should be used at the beginning of each commit message
+    develop: 'XD' # the prefix of the ticket pattern in case of develop commits
+    quickfix: 'XD-0' # the prefix in case of quickfixes (which are treated separately from develop commits)
+  host: 'your_jira.atlassian.net' # URI of Atlassian Jira
   epicsKey: 'customfield_10500'
   newCapKey: 'customfield_13103'
   username: 'your_username'
@@ -63,11 +63,9 @@ There are a few prerequisites to get the basic Jira Webhooks running:
 2. In addition your Jira workflow should have the transitions to 'selectedForDevelopment' and 'deployed'
 3. You should know and replace the related ids in the template below
 
-To get the issue ids have a look at https://your_jira.atlassian.net/rest/api/latest/issue/createmeta.
-
-For further details please visit https://docs.atlassian.com/jira/REST/latest/.
-
-To learn more about the properties and the Webhook that make use of them, click [here]().
+To get the issue ids have a look at https://your_jira.atlassian.net/rest/api/latest/issue/createmeta.  
+For further details please visit https://docs.atlassian.com/jira/REST/latest/.  
+To learn more about the properties and the Webhooks that make use of them, click [here]().
 
 ```yaml
   issueType:
