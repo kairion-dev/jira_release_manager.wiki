@@ -12,8 +12,7 @@ This section will explain all available configuration properties step by step.
 // TODO add basic configuration file as example
 
 The first block will make the Release Manager available as a web service on your machine.
-```
-#!yaml
+```yaml
 http:
   host: localhost # insert the URI on which the service should be available
   port: 3000 # insert your port
@@ -21,8 +20,7 @@ http:
 
 The next block configures the log file locations for the Release Manager and all registered Webhooks.
 [Winston](https://github.com/winstonjs/winston) is taking care of the logging.
-```
-#!yaml
+```yaml
 log:
   releasemanager:
     level: 'info' # uses the npm logging levels
@@ -33,8 +31,7 @@ log:
 ```
 
 The database files used by NeDB within the Release Manager to store all tags, related tickets and Webhook statistics.
-```
-#!yaml
+```yaml
 databases:
   tags: 'tags'
   tickets: 'tickets'
@@ -42,8 +39,7 @@ databases:
 ```
 
 The next block takes care of all Jira properties.
-```
-#!yaml
+```yaml
 jira:
   issuePrefix:
     regex: '^(X..?-\d+)'
@@ -56,12 +52,18 @@ jira:
   password: 'your_password'
 ```
 
-In order to use the Jira Webhooks of the basic version of the Release Manager, you also have to add the following properties inside the 'jira' block and adjust the ids to your Jira issues and workflow. If you won't register the Webhooks in the config, just ignore these properties.
+In order to use the Jira Webhooks of the basic version of the Release Manager, you also have to add the following properties inside the 'jira' block and adjust the ids according to your Jira issues and workflow. If you won't register the Webhooks in the config, just ignore these properties.
 
-https://.atlassian.net/rest/api/latest/issue/createmeta
-For further details please have a look at
-```
-#!yaml
+There are a few prerequisites to get the basic Jira Webhooks running:
+
+1. Your Jira workflow should have the following states (the exact name doesn't matter):
+  * 'notPlanned' - a ticket is not considered for development yet
+  * 'selectedForDevelopment' - a ticket is selected for the next development cycle
+  * 'deployed' - a ticket is done and deployed
+2. In addition your Jira workflow should have the transitions to 'selectedForDevelopment' and 'deployed'
+3. You should know and replace the related ids in the following template (see https://your_jira.atlassian.net/rest/api/latest/issue/createmeta to get issue ids, for further details please have a look at: https://.atlassian.net/rest/api/latest/issue/createmeta)
+
+```yaml
   issueType:
     epic: '5' # id of the epic ticket
     deployment: '10001'
@@ -77,7 +79,6 @@ For further details please have a look at
     deployed: '101'
 ```
 
-```
-#!yaml
+```yaml
 
 ```
