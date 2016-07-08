@@ -56,18 +56,24 @@ In order to use the Jira Webhooks of the basic version of the Release Manager, y
 
 There are a few prerequisites to get the basic Jira Webhooks running:
 
-1. Your Jira workflow should have the following states (the exact name doesn't matter):
+1. Your Jira workflow should have the following states (note: the Jira name doesn't have to match the property name):
   * 'notPlanned' - a ticket is not considered for development yet
   * 'selectedForDevelopment' - a ticket is selected for the next development cycle
   * 'deployed' - a ticket is done and deployed
 2. In addition your Jira workflow should have the transitions to 'selectedForDevelopment' and 'deployed'
-3. You should know and replace the related ids in the following template (see https://your_jira.atlassian.net/rest/api/latest/issue/createmeta to get issue ids, for further details please have a look at: https://.atlassian.net/rest/api/latest/issue/createmeta)
+3. You should know and replace the related ids in the template below
+
+To get the issue ids have a look at https://your_jira.atlassian.net/rest/api/latest/issue/createmeta.
+
+For further details please visit https://docs.atlassian.com/jira/REST/latest/.
+
+To learn more about the properties and the Webhook that make use of them, click [here]().
 
 ```yaml
   issueType:
     epic: '5' # id of the epic ticket
-    deployment: '10001'
-    codeReview: '10002'
+    deployment: '10001' # id of the deployment ticket
+    codeReview: '10002' # ...
     functionalReview: '9'
     roadmapPlanning: '10003'
   status:
