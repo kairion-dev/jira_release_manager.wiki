@@ -12,16 +12,16 @@ This section will explain all available configuration properties step by step.
 // TODO add basic configuration file as example
 
 The first block will make the Release Manager available as a web service on your machine.
-`
+```
 #!yaml
 http:
   host: localhost # insert the URI on which the service should be available
   port: 3000 # insert your port
-`
+```
 
 The next block configures the log file locations for the Release Manager and all registered Webhooks.
 [Winston](https://github.com/winstonjs/winston) is taking care of the logging.
-`
+```
 #!yaml
 log:
   releasemanager:
@@ -30,19 +30,19 @@ log:
   webhooks:
     level: 'info'
     filename: 'webhooks.log' # location of the log file that stores all messages from running Webhooks
-`
+```
 
 The database files used by NeDB within the Release Manager to store all tags, related tickets and Webhook statistics.
-`
+```
 #!yaml
 databases:
   tags: 'tags'
   tickets: 'tickets'
   webhooks: 'webhooks-data'
-`
+```
 
 The next block takes care of all Jira properties.
-`
+```
 #!yaml
 jira:
   issuePrefix:
@@ -54,13 +54,13 @@ jira:
   newCapKey: 'customfield_13103'
   username: 'your_username'
   password: 'your_password'
-`
+```
 
 In order to use the Jira Webhooks of the basic version of the Release Manager, you also have to add the following properties inside the 'jira' block and adjust the ids to your Jira issues and workflow. If you won't register the Webhooks in the config, just ignore these properties.
 
 https://.atlassian.net/rest/api/latest/issue/createmeta
 For further details please have a look at
-`
+```
 #!yaml
   issueType:
     epic: '5' # id of the epic ticket
@@ -75,9 +75,9 @@ For further details please have a look at
   transition:
     selectedForDevelopment: '100'
     deployed: '101'
-`
+```
 
-`
+```
 #!yaml
 
-`
+```
