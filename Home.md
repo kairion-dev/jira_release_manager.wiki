@@ -88,6 +88,25 @@ To learn more about the properties and the Webhooks that make use of them, click
     deployed: '101'
 ```
 
+### Git ###
 ```yaml
+git:
+  featurePrefix: 'refs/heads/feature/' # uses the git flow prefix for feature branches
+  repositories:
+    testgit: # temporary generated repository that is necessary to pass the tests!
+      path: './tests/data/repositories/testrepo1/.git'
+      name: 'testgit'
+```
 
+### Webhooks ###
+```yaml
+webhooks:
+  jira:
+    update-ticket:
+      path: '../webhooks/update-ticket'
+      params:
+        dbName: 'tickets'
+  bitbucket:
+    create-tag:
+      path: '../webhooks/create-tag'
 ```
