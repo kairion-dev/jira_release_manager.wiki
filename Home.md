@@ -7,10 +7,11 @@ The default.yaml serves as the basic configuration which can be extended or comp
 
 # Configuration properties #
 
-This section will explain all available configuration properties step by step.
+This section will explain the available configuration properties step by step.
 
 // TODO add basic configuration file as example
 
+### Host ###
 The first block will make the Release Manager available as a web service on your machine.
 ```yaml
 http:
@@ -18,6 +19,7 @@ http:
   port: 3000 # insert your port
 ```
 
+### Logging ###
 The next block configures the log file locations for the Release Manager and all registered Webhooks.
 [Winston](https://github.com/winstonjs/winston) is taking care of the logging.
 ```yaml
@@ -30,6 +32,7 @@ log:
     filename: 'webhooks.log' # location of the log file that stores all messages from running Webhooks
 ```
 
+### Databases ###
 The database files used by NeDB within the Release Manager to store all tags, related tickets and Webhook statistics.
 ```yaml
 databases:
@@ -38,6 +41,7 @@ databases:
   webhooks: 'webhooks-data'
 ```
 
+### Jira ###
 The next block is mandatory to get Jira working with the Release Manager.
 ```yaml
 jira:
@@ -52,7 +56,8 @@ jira:
   password: 'your_password'
 ```
 
-In order to use the Jira Webhooks of the basic version of the Release Manager, you also have to add the following properties inside the 'jira' block and adjust the ids according to your Jira issues and workflow. If you won't register the Webhooks in the config, just ignore these properties.
+### Additional Jira properties used by the basic Webhooks ###
+In order to use the Jira Webhooks that are provided by the Release Manager by default, you have to add the following additional properties inside the 'jira' block and adjust the ids according to your Jira issues and workflow. If you won't register the Webhooks in the config, just ignore these properties.
 
 There are a few prerequisites to get the basic Jira Webhooks running:
 
