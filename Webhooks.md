@@ -10,4 +10,5 @@ S
   o
    n
 
-![](https://github.com/kairion-dev/jira_release_manager/blob/master/documentation/images/webhookengine.png)
+
+![](https://github.com/kairion-dev/jira_release_manager/blob/master/documentation/images/webhook-engine.png)
