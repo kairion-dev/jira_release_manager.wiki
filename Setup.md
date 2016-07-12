@@ -1,3 +1,0 @@
-Monkey stole my page. Bad monkey...
-
-Coming soon.

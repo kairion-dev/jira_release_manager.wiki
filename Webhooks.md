@@ -1,14 +1,1 @@
-C
- o
-  m
-   i
-    n
-     g
-
-S
- o
-  o
-   n
-
-
-![](https://github.com/kairion-dev/jira_release_manager/blob/master/documentation/images/webhook-engine.png)
+![](https://github.com/kairion-dev/jira_release_manager/wiki/figures/webhook-engine.png)
