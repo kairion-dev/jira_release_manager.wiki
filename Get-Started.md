@@ -1,8 +1,10 @@
 # Get Started #
 
-> git clone https://github.com/kairion-dev/jira_release_manager.git
-> npm install
-> npm test
+```bash
+git clone https://github.com/kairion-dev/jira_release_manager.git
+npm install
+npm test
+```
 
 Please consider also that your commit messages and tickets must have a proper format in order to work with JRM. Read more about this [here](https://github.com/kairion-dev/jira_release_manager/wiki/Jira-Git-Prerequisites).
 
