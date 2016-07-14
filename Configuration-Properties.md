@@ -1,9 +1,27 @@
 # Basic knowledge #
 The configuration of the Release Manager is realized by .yaml files. Therefore we use the [config](https://github.com/lorenwest/node-config) library.
-The default.yaml serves as the basic configuration which can be extended or completely replaced by further configs depending on the environment variable.
+The default.yaml serves as the basic configuration which can be extended or replaced by further configs depending on the environment variable.
 
-// TODO explain further
+Let's have a look at the following example.
+There are two config files:
 
+'default.yaml':
+```yaml
+http:
+  host: localhost
+  port: 3000
+```
+
+'production.yaml':
+```yaml
+http:
+  host: my_production_host
+```
+
+If no environment variable is set, by default the 'default.yaml' configuration file will be used.
+By setting the environment variable to production
+`export NODE_ENV=production`
+the host will be overriden by the 'production.yaml' property but the port will stay the same. This results in: 'http//:my_production_host:3000'.
 
 # Properties #
 
@@ -20,8 +38,10 @@ http:
 ```
 
 ### Logging ###
+
 The next block configures the log file locations for the Release Manager and all registered Webhooks.
 [Winston](https://github.com/winstonjs/winston) is taking care of the logging.
+
 ```yaml
 log:
   releasemanager:
@@ -33,6 +53,7 @@ log:
 ```
 
 ### Databases ###
+
 The database files used by NeDB within the Release Manager to store all tags, related tickets and Webhook statistics.
 ```yaml
 databases:
@@ -42,6 +63,7 @@ databases:
 ```
 
 ### Jira ###
+
 The next block is mandatory to get Jira working with the Release Manager.
 ```yaml
 jira:
@@ -57,6 +79,7 @@ jira:
 ```
 
 ### Additional Jira properties used by the basic Webhooks ###
+
 In order to use the Jira Webhooks that are provided by the Release Manager by default, you have to add the following additional properties inside the 'jira' block and adjust the ids according to your Jira issues and workflow. If you won't register the Webhooks in the config, just ignore these properties.
 
 There are a few prerequisites to get the basic Jira Webhooks running:
@@ -89,16 +112,27 @@ To learn more about the properties and the Webhooks that make use of them, click
 ```
 
 ### Git ###
+
+This block handles the repositories that should considered by JRM. Each repository is defined within 'git.repositories' and must contain a path and a name property. The 'featurePrefix' property defines the prefix of your feature branches to detect Git Tags properly.
+
 ```yaml
 git:
-  featurePrefix: 'refs/heads/feature/' # uses the git flow prefix for feature branches
+  featurePrefix: 'refs/heads/feature/' # uses the git flow prefix for feature branches in this case
   repositories:
     testgit: # temporary generated repository that is necessary to pass the tests!
       path: './tests/data/repositories/testrepo1/.git'
       name: 'testgit'
+    your_repo_id: # another repository with the id 'your_repo_id'
+      path: 'path_to_your_git'
+      name: 'name_displayed_in_jrm'
 ```
 
 ### Webhooks ###
+
+In order to use custom webhooks in JRM they must be registered. In addition, webhooks must extend an abstract webhook class to match a certain structure. Read more about this [here](https://github.com/kairion-dev/jira_release_manager/wiki/Webhooks).
+
+Each entry within 'webhooks' defines a new webhook service which can have multiple webhooks. Take a look at the following example:
+
 ```yaml
 webhooks:
   jira:
@@ -110,3 +144,5 @@ webhooks:
     create-tag:
       path: '../webhooks/create-tag'
 ```
+
+We have two webhooks: 'jira' and 'bitbucket'. For each webhook a service endpoint is provided by using the same name. In case of 'jira' the address would be 'http:your_host:port/webhooks/jira' with one webhook registered that is called 'update-ticket'. Each webhook config must have a path where the module can be found that provides the code. In addition the module can consume optional config parameters given by the 'params' property. The database name to access the tickets in the 'update-ticket' webhooks for example is set to 'tickets'. The parameter is provided automatically inside the module and can be accessed by 'this.params.dbName'.

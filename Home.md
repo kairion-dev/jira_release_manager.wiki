@@ -11,7 +11,10 @@ JRM is a tool to simplify the planning and managing of releases. It uses Jira an
 
 ## Features ##
 
-
+* Parses repositories and fetches all ticket infos (issue keys needs to be in commit message)
+* Shows tags in a web interface and groups by parents and epics
+* Provides webhooks to 
+* Webhooks
 
 ## Open Ideas ##
 
